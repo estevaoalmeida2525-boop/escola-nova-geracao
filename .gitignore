@@ -1,0 +1,15 @@
+﻿# Ficheiros temporários
+*.log
+*.tmp
+
+# Configurações locais
+.env
+config/local.php
+
+# Ficheiros enviados pelos utilizadores
+uploads/*
+!uploads/.gitkeep
+!uploads/documentos/.gitkeep
+
+# Dependências
+/vendor/
