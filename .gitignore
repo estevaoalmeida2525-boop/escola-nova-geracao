@@ -13,3 +13,12 @@ uploads/*
 
 # Dependências
 /vendor/
+
+test_conexao.php
+
+imagens/alunos/*
+!imagens/alunos/.gitkeep
+imagens/eventos/*
+!imagens/eventos/.gitkeep
+imagens/noticias/*
+!imagens/noticias/.gitkeep
