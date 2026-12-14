@@ -43,8 +43,8 @@ include 'includes/header.php';
     <div class="container intro-grid">
 
         <div class="intro-image reveal">
-            <img src="imagens/escola.jpg"
-                 alt="Ambiente escolar da Escola Nova Geração">
+            <img src="imagens/img1.jpeg"
+                 alt="Alunos a ler com a professora">
 
             <div class="image-caption">
                 <strong>Conhecimento que transforma.</strong>

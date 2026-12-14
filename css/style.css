@@ -177,7 +177,7 @@ a {
     align-items: center;
     background:
         linear-gradient(90deg, rgba(12,39,29,.92), rgba(12,39,29,.35)),
-        url('../imagens/escola-hero.jpg') center/cover no-repeat;
+        url('../imagens/img1 (6).jpeg') center/cover no-repeat;
     background-color: var(--green);
     color: white;
     margin-top: 91px;
@@ -479,7 +479,7 @@ a {
 .admission-section {
     background:
         linear-gradient(rgba(17,58,42,.93), rgba(17,58,42,.93)),
-        url('../imagens/escola-hero.jpg') center/cover;
+        url('../imagens/img1 (4).jpeg') center/cover;
     padding: 100px 0;
     text-align: center;
     color: white;
@@ -836,7 +836,7 @@ a {
     align-items: center;
     background:
         linear-gradient(90deg, rgba(18,61,46,.96), rgba(18,61,46,.76)),
-        url('../imagens/escola-hero.jpg') center/cover;
+        url('../imagens/img1 (5).jpeg') center/cover;
     color: white;
 }
 
@@ -1136,7 +1136,7 @@ a {
     align-items: center;
     background:
         linear-gradient(90deg, rgba(18,61,46,.96), rgba(18,61,46,.76)),
-        url('../imagens/escola-hero.jpg') center/cover;
+        url('../imagens/img2.jpeg') center/cover;
     color: white;
 }
 
@@ -1242,17 +1242,17 @@ a {
 }
 
 .class-image-one {
-    background-image: url('../imagens/iniciacao.jpg');
+    background-image: url('../imagens/img1 (3).jpeg');
     background-color: #55765E;
 }
 
 .class-image-two {
-    background-image: url('../imagens/primario.jpg');
+    background-image: url('../imagens/img1 (6).jpeg');
     background-color: #55765E;
 }
 
 .class-image-three {
-    background-image: url('../imagens/primeiro-ciclo.jpg');
+    background-image: url('../imagens/img1 (7).jpeg');
     background-color: #55765E;
 }
 

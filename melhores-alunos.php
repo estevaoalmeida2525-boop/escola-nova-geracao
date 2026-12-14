@@ -43,7 +43,7 @@ require_once 'includes/header.php';
     .melhores-hero {
         background:
             linear-gradient(120deg, rgba(16,59,44,.96), rgba(23,77,58,.88)),
-            url('imagens/escola-hero.jpg') center/cover;
+            url('imagens/img2.jpeg') center/cover;
         padding: 100px 20px;
         text-align: center;
         color: #fff;

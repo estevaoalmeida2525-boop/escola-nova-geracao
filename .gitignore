@@ -16,9 +16,15 @@ uploads/*
 
 test_conexao.php
 
-imagens/alunos/*
-!imagens/alunos/.gitkeep
-imagens/eventos/*
-!imagens/eventos/.gitkeep
-imagens/noticias/*
-!imagens/noticias/.gitkeep
+# Ignorar imagens, mantendo as pastas
+/imagens/*
+!/imagens/.gitkeep
+!/imagens/alunos/
+/imagens/alunos/*
+!/imagens/alunos/.gitkeep
+!/imagens/eventos/
+/imagens/eventos/*
+!/imagens/eventos/.gitkeep
+!/imagens/noticias/
+/imagens/noticias/*
+!/imagens/noticias/.gitkeep

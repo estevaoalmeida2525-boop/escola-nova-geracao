@@ -143,7 +143,7 @@ require_once 'includes/header.php';
         color: white;
         background:
             linear-gradient(90deg, rgba(13,49,36,.95), rgba(23,77,58,.78)),
-            url('imagens/escola.jpg') center/cover no-repeat;
+            url('imagens/img1 (5).jpeg') center/cover no-repeat;
     }
 
     .contactos-hero-content {

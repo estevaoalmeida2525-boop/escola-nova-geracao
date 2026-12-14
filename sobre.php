@@ -32,8 +32,8 @@ include 'includes/header.php';
     <div class="container about-intro">
 
         <div class="about-intro-image reveal">
-            <img src="imagens/escola.jpg"
-                 alt="Instalações da Escola Nova Geração">
+            <img src="imagens/img1 (7).jpeg"
+                 alt="Professora a acompanhar os alunos na sala de aula">
             <div class="about-image-label">
                 <strong>Escola Nova Geração</strong>
                 <span>Aprender hoje. Transformar amanhã.</span>

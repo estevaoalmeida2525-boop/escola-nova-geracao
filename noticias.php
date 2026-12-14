@@ -115,7 +115,7 @@ require_once 'includes/header.php';
         min-height: 350px;
         background:
             linear-gradient(90deg, rgba(13,49,36,.94), rgba(23,77,58,.78)),
-            url('imagens/escola.jpg') center/cover no-repeat;
+            url('imagens/img1.jpeg') center/cover no-repeat;
         display: flex;
         align-items: center;
         padding: 65px 20px;
