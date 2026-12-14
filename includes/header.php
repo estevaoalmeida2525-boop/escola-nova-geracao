@@ -49,6 +49,7 @@ $titulo = $titulo ?? 'Início';
             <a href="noticias.php">Notícias</a>
             <a href="melhores-alunos.php">Excelência</a>
             <a href="contactos.php">Contactos</a>
+            <a href="consultar-matricula.php">Consultar matrícula</a>
             <a href="matriculas.php" class="nav-button">Matricular-se</a>
         </nav>
 

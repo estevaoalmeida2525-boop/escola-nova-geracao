@@ -39,7 +39,7 @@ $classesPermitidas = [
     '9.ª Classe'
 ];
 
-$sucesso = $_SESSION['matricula_sucesso'] ?? '';
+$sucesso = $_SESSION['matricula_sucesso'] ?? null;
 unset($_SESSION['matricula_sucesso']);
 
 function limpar($valor) {
@@ -162,6 +162,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (empty($erros)) {
         try {
 
+            $novoTokenCsrf = bin2hex(random_bytes(32));
+            $pdo->beginTransaction();
+
             $sql = "INSERT INTO matriculas (
                 nome_aluno,
                 data_nascimento,
@@ -204,16 +207,43 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 ':observacoes' => $dados['observacoes'] !== '' ? $dados['observacoes'] : null
             ]);
 
-            $_SESSION['matricula_sucesso'] =
-                'A sua candidatura foi enviada com sucesso! A escola irá analisar a matrícula.';
+            $matriculaId = (int) $pdo->lastInsertId();
+            $numeroConsulta = 'MAT-' . date('Y') . '-' .
+                str_pad((string) $matriculaId, 6, '0', STR_PAD_LEFT);
+            $codigoConsulta = strtoupper(bin2hex(random_bytes(16)));
+            $codigoConsultaHash = password_hash($codigoConsulta, PASSWORD_DEFAULT);
 
-            // Renovar o token após submissão
-            $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+            $stmtConsulta = $pdo->prepare("
+                UPDATE matriculas
+                SET numero_consulta = :numero_consulta,
+                    codigo_consulta_hash = :codigo_consulta_hash
+                WHERE id = :id
+            ");
+            $stmtConsulta->execute([
+                ':numero_consulta' => $numeroConsulta,
+                ':codigo_consulta_hash' => $codigoConsultaHash,
+                ':id' => $matriculaId
+            ]);
+
+            if ($stmtConsulta->rowCount() !== 1) {
+                throw new RuntimeException('Não foi possível gerar os dados de consulta.');
+            }
+
+            $pdo->commit();
+
+            $_SESSION['matricula_sucesso'] = [
+                'numero_consulta' => $numeroConsulta,
+                'codigo_consulta' => $codigoConsulta
+            ];
+            $_SESSION['csrf_token'] = $novoTokenCsrf;
 
             header('Location: matriculas.php');
             exit;
 
-        } catch (PDOException $e) {
+        } catch (Throwable $e) {
+            if ($pdo->inTransaction()) {
+                $pdo->rollBack();
+            }
 
             error_log('Erro ao registar matrícula: ' . $e->getMessage());
 
@@ -238,6 +268,10 @@ require_once __DIR__ . '/includes/header.php';
             Dê o primeiro passo para um futuro de oportunidades.
             Preencha o formulário e envie a candidatura do aluno.
         </p>
+
+        <a href="consultar-matricula.php" class="btn btn-outline">
+            Consultar matrícula
+        </a>
     </div>
 </section>
 
@@ -253,7 +287,19 @@ require_once __DIR__ . '/includes/header.php';
             </p>
         </div>
 
-        <?php if ($sucesso): ?>
+        <?php if (is_array($sucesso)): ?>
+            <div class="matricula-alerta sucesso" role="status">
+                <h3>Candidatura enviada com sucesso!</h3>
+                <p>Guarde estes dados: serão necessários para consultar o estado da matrícula.</p>
+                <p><strong>Número de consulta:</strong>
+                    <code><?= limpar($sucesso['numero_consulta']) ?></code>
+                </p>
+                <p><strong>Código de consulta:</strong>
+                    <code><?= limpar($sucesso['codigo_consulta']) ?></code>
+                </p>
+                <a href="consultar-matricula.php">Consultar o estado da candidatura</a>
+            </div>
+        <?php elseif (is_string($sucesso) && $sucesso !== ''): ?>
             <div class="matricula-alerta sucesso">
                 <?= limpar($sucesso) ?>
             </div>

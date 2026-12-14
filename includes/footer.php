@@ -48,6 +48,7 @@
             <h3>Informações</h3>
 
             <a href="matriculas.php">Matrículas online</a>
+            <a href="consultar-matricula.php">Consultar matrícula</a>
             <a href="contactos.php">Contactos</a>
             <a href="admin/login.php">Área administrativa</a>
 

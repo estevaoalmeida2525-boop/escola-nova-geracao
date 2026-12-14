@@ -1640,6 +1640,61 @@ a {
     border: 1px solid #f0c4bd;
 }
 
+.matricula-alerta h3 {
+    margin-bottom: 8px;
+}
+
+.matricula-alerta p {
+    margin: 8px 0;
+}
+
+.matricula-alerta code {
+    display: inline-block;
+    padding: 3px 7px;
+    border-radius: 4px;
+    background: rgba(255,255,255,.75);
+    word-break: break-all;
+}
+
+.matricula-alerta.sucesso a,
+.consulta-voltar a {
+    color: var(--green);
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+.consulta-container {
+    max-width: 760px;
+}
+
+.consulta-resultado {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 22px 25px;
+    margin-bottom: 25px;
+    border: 1px solid #b8dfc3;
+    border-radius: 8px;
+    background: #e5f4e9;
+    color: #205c35;
+}
+
+.consulta-resultado span {
+    font-size: 13px;
+}
+
+.consulta-resultado strong {
+    font-family: var(--serif);
+    font-size: 25px;
+}
+
+.consulta-voltar {
+    margin-top: 24px;
+    color: var(--muted);
+    text-align: center;
+    font-size: 14px;
+}
+
 /* RESPONSIVIDADE */
 
 @media (max-width: 650px) {

@@ -54,6 +54,8 @@ CREATE TABLE IF NOT EXISTS alunos (
 
 CREATE TABLE IF NOT EXISTS matriculas (
     id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    numero_consulta VARCHAR(32) DEFAULT NULL,
+    codigo_consulta_hash VARCHAR(255) DEFAULT NULL,
     nome_aluno VARCHAR(150) NOT NULL,
     data_nascimento DATE NOT NULL,
     genero VARCHAR(20) NOT NULL,
@@ -76,7 +78,8 @@ CREATE TABLE IF NOT EXISTS matriculas (
         ON UPDATE CASCADE,
 
     INDEX idx_matriculas_estado (estado),
-    INDEX idx_matriculas_ano (ano_letivo)
+    INDEX idx_matriculas_ano (ano_letivo),
+    UNIQUE INDEX uq_matriculas_numero_consulta (numero_consulta)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 
